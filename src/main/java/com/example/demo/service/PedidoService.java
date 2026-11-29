@@ -113,6 +113,9 @@ public class PedidoService {
                 && prazoAnterior != null && prazoAnterior.isBefore(hoje);
         boolean mudouStatus = statusAntigo != statusNovo;
         LocalDate prazoNovo = parsePrazo(valores.get("prazo"));
+        if(prazoNovo != null && prazoNovo.isBefore(LocalDate.now())) {
+        	throw new RuntimeException("Defina um prazo válido");
+        }
         String justificativaInformada = valores.get("justificativa");
         String justificativa = justificativaInformada == null ? "" : justificativaInformada.trim();
         if (!(pedido.getStatus() < 2 && statusNovo == 2) && justificativa.length() > 500) {
