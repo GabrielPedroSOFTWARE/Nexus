@@ -313,6 +313,7 @@ public class PedidoService {
         		usuario);
         historicoPedidoService.registrarAcao(pedido, usuario.getCpf(), descricao);
         pedidoRepository.save(pedido);
+        notificacaoBackOfficeService.verificarPedidosProximosDoPrazo();
     }
 
     
