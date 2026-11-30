@@ -39,7 +39,7 @@ public class EquipamentoController {
     		@AuthenticationPrincipal Usuario usuarioLogado) {
     	try {
     		equipamentoService.adicionarNovoEquipamento(equipamento, usuarioLogado);
-    		return ResponseEntity.ok("Peça salva com sucesso no banco de dados!");    		
+    		return ResponseEntity.ok("Equipamento salvo com sucesso!");    		
     	} catch (RuntimeException e) {
     		return ResponseEntity.badRequest().body(e.getMessage());
     	}
