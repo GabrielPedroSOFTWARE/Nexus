@@ -309,16 +309,23 @@ public class PedidoService {
         if (pedido.getDataHoraAtribuicaoTecnico() == null) {
             pedido.setDataHoraAtribuicaoTecnico(LocalDateTime.now());
         }
-        pedido.setCpfTecnico(novoTecnico.getCpf());
-        pedido.registrarMovimentacao();
-        notificacaoBackOfficeService.enviarNotificacaoAtribuicao(
-        		(Usuario) usuarioRepository.findByCpf(pedido.getCpfTecnico()),
-        		novoTecnico,
-        		pedido,
-        		usuario);
-        historicoPedidoService.registrarAcao(pedido, usuario.getCpf(), descricao);
-        pedidoRepository.save(pedido);
-        notificacaoBackOfficeService.verificarPedidosProximosDoPrazo();
+        Usuario tecnicoAntigo = null;
+        try {
+        	tecnicoAntigo = (Usuario) usuarioRepository.findByCpf(pedido.getCpfTecnico());
+        } catch(Exception e) {
+        	tecnicoAntigo = null;
+        } finally {
+        	notificacaoBackOfficeService.enviarNotificacaoAtribuicao(
+            		tecnicoAntigo,
+            		novoTecnico,
+            		pedido,
+            		usuario);
+            pedido.setCpfTecnico(novoTecnico.getCpf());
+            pedido.registrarMovimentacao();
+            historicoPedidoService.registrarAcao(pedido, usuario.getCpf(), descricao);
+            pedidoRepository.save(pedido);
+            notificacaoBackOfficeService.verificarPedidosProximosDoPrazo();
+        }
     }
 
     
