@@ -137,8 +137,8 @@ public class NotificacaoBackOfficeService {
 	        NotificacaoBackOffice aviso = new NotificacaoBackOffice();
 	        aviso.setCpfTecnico(pedido.getCpfTecnico());
 	        aviso.setIdPedido(pedido.getId());
-	        aviso.setMensagem("Já se passaram três dias que você não fez nenhuma alteração na "
-	        		+ pedido.getId());
+	        aviso.setMensagem("A " + pedido.getId() + " está sem atualização há 72 horas."
+	        		+ "Atualize o andamento do atendimento");
 	        listaParaSalvar.add(aviso);
 	        pedidoRepository.save(pedido);
 	    }
@@ -219,7 +219,7 @@ public class NotificacaoBackOfficeService {
 		NotificacaoBackOffice aviso = new NotificacaoBackOffice();
 		aviso.setCpfTecnico(tecnico.getCpf());
 		aviso.setIdPedido(pedido.getId());
-		aviso.setMensagem("A " + pedido.getId() + " está atrasada");
+		aviso.setMensagem("O prazo da " + pedido.getId() + " venceu.");
 		notificacaoBackOfficeRepository.save(aviso);
 	}
 }

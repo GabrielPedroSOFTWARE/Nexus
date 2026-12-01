@@ -194,7 +194,8 @@ public class PedidoService {
                 .orElseThrow(() -> new RuntimeException("Pedido não encontrado"));
         
         if(!usuario.isEhAdmin() && !usuario.getCpf().equals(pedido.getCpfTecnico())) {
-        	throw new RuntimeException("Sem autorização para cancelar a O.S");
+        	throw new RuntimeException("Somente o técnico responsável ou o ADM pode"
+        			+ " alterar esta O.S. Assuma-a antes, se estiver sem responsável");
         }
         
         if(List.of(5, 6).contains(pedido.getStatus())) {
@@ -225,7 +226,8 @@ public class PedidoService {
             throw new RuntimeException("Defina primeiro um técnico antes de alterar o status da O.S");
         }
         if (!usuario.isEhAdmin() && !usuario.getCpf().equals(pedido.getCpfTecnico())) {
-            throw new RuntimeException("Sem autorização para alterar o status da O.S");
+            throw new RuntimeException("Somente o técnico responsável ou "
+            		+ "o ADM pode alterar esta O.S. Assuma-a antes, se estiver sem responsável");
         }
         if (statusNovo == 0) {
             throw new RuntimeException("Status só pode voltar para o início ao devolvê-lo à fila");
@@ -411,7 +413,8 @@ public class PedidoService {
                 .orElseThrow(() -> new RuntimeException("Pedido não encontrado"));
     	
     	if(!usuario.isEhAdmin() && !usuario.getCpf().equals(pedido.getCpfTecnico())) {
-        	throw new RuntimeException("Sem autorização para alterar o status da O.S");
+        	throw new RuntimeException("Somente o técnico responsável ou o ADM pode"
+        			+ " alterar esta O.S. Assuma-a antes, se estiver sem responsável");
         }
     	
     	if(List.of(5, 6).contains(pedido.getStatus())) {
@@ -437,7 +440,8 @@ public class PedidoService {
                 .orElseThrow(() -> new RuntimeException("Pedido não encontrado"));
     	
     	if(!usuario.isEhAdmin() && !usuario.getCpf().equals(pedido.getCpfTecnico())) {
-        	throw new RuntimeException("Sem autorização para alterar o status da O.S");
+        	throw new RuntimeException("Somente o técnico responsável ou o ADM pode"
+        			+ " alterar esta O.S. Assuma-a antes, se estiver sem responsável");
         }
     	
     	if(List.of(5, 6).contains(pedido.getStatus())) {

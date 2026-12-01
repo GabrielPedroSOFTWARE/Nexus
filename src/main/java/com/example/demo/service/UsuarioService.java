@@ -68,9 +68,7 @@ public class UsuarioService {
 
 	    Usuario existente = (Usuario) usuarioRepository.findByCpf(cpfCriptografado);
 	    if (existente != null) {
-	        String mensagem = existente.getPerfil() == PerfilUsuario.PENDENT
-	                ? "Solicitação já enviada, aguarde a aprovação"
-	                : "Este CPF já está cadastrado";
+	        String mensagem = "Já existe uma solicitação pendente ou um cadastro para este CPF";
 	        throw new RuntimeException(mensagem);
 	    }
 	}

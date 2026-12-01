@@ -174,17 +174,15 @@ public class EquipamentoService {
 	    if (equipamentoExistente != null) {
 	        String cpfDonoAtual = equipamentoExistente.getCpfUsuario();
 
-	        // Se já tem dono e NÃO é quem está tentando cadastrar, bloqueia
 	        if (cpfDonoAtual != null && !cpfDonoAtual.equals(cpfUsuario)) {
-	            throw new RuntimeException("Esse computador já está cadastrado no nome de outro usuário");
+	            throw new RuntimeException("Este equipamento já está "
+	            		+ "vinculado a outro usuário e não pode ser cadastrado");
 	        }
 
-	        // Se estava sem dono (null) ou já era do próprio usuário, reaproveita a mesma ficha
 	        equipamentoRepository.save(equipamentoExistente.atualizarHardware(enviado, cpfUsuario));
 	        return;
 	    }
 
-	    // Se nunca existiu com esse número de série, mantém sua busca antiga ou cria um novo
 	    Equipamento equipamento = equipamentoRepository
 	            .findByCpfUsuarioAndFabricanteAndModeloAndProcessador(
 	                    cpfUsuario, enviado.getFabricante(), enviado.getModelo(), enviado.getProcessador())
@@ -215,7 +213,8 @@ public class EquipamentoService {
     			.verificarManutencaoEmAberto(idEquipamento, usuarioProprietario.getCpf());
     	
     	if(!naoTemPedidoAberto) {
-    		throw new RuntimeException("Há uma O.S em aberto para esse equipamento"); 
+    		throw new RuntimeException("O ativo PC-" + idEquipamento 
+    				+ " possui uma O.S. em aberto"); 
     	}
     	
     	String alteracao = "O usuário " + usuarioLogado.getNome() 
@@ -229,7 +228,9 @@ public class EquipamentoService {
     		
     		notificacaoUsuarioService
     		.enviarNotificacaoUsuario(usuarioProprietario.getCpf(), 99, null,
-    				"O ADM desvinculou o " + "PC-" + equipamento.getId() + " da sua conta");
+    				"O ativo PC-" + equipamento.getId() + " foi desvinculado "
+    						+ "da sua conta pelo administrador. Justificativa: "
+    						+ motivo);
     	}
     	HistoricoUsuario historico = new HistoricoUsuario();
     	historico.setCpfUsuario(cpfUsuario);
